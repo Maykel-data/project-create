@@ -1,0 +1,33 @@
+
+> create-account@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.100.16:3000
+- Environments: .env
+✓ Ready in 6.3s
+Creating turbopack project { dir: 'C:\\project\\create-account', testMode: true }
+- Experiments (use with caution):
+  · serverActions
+
+○ Compiling /register/student ...
+ GET /register/student 200 in 26.7s (next.js: 18.4s, application-code: 8.3s)
+✓ Finished writing to filesystem cache in 13.0s
+ GET /register/student 200 in 134ms (next.js: 15ms, application-code: 119ms)
+ GET / 200 in 1026ms (next.js: 829ms, application-code: 197ms)
+ GET / 200 in 295ms (next.js: 102ms, application-code: 194ms)
+ GET /register/student 200 in 207ms (next.js: 77ms, application-code: 129ms)
+ POST /register/student 200 in 1954ms (next.js: 15ms, application-code: 1939ms)
+  └─ ƒ registerStudent({}) in 1403ms src/actions/register-student.ts
+ GET / 200 in 132ms (next.js: 41ms, application-code: 90ms)
+ GET /register/faculty 200 in 2.4s (next.js: 2.3s, application-code: 107ms)
+ POST /register/faculty 200 in 2.8s (next.js: 7ms, application-code: 2.8s)
+  └─ ƒ registerFaculty({}) in 2735ms src/actions/register-faculty.ts
+ GET / 200 in 90ms (next.js: 9ms, application-code: 81ms)
+ GET /login/student 404 in 1415ms (next.js: 1106ms, application-code: 309ms)
+ GET /login/student 404 in 195ms (next.js: 29ms, application-code: 166ms)
+ GET /register/student 200 in 192ms (next.js: 11ms, application-code: 180ms)
+ GET / 200 in 97ms (next.js: 9ms, application-code: 88ms)
+ GET /register/faculty 200 in 35ms (next.js: 6ms, application-code: 29ms)
+[?25h

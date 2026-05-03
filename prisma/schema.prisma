@@ -1,13 +1,109 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Inter Learn Hub - Account Creation Module
+// Prisma Schema - PostgreSQL-ready, currently using SQLite
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
+  // BURADO NA YUNG OUTPUT LINE DITO
 }
 
 datasource db {
   provider = "sqlite"
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+}
+
+enum GradeLevel {
+  G1
+  G2
+  G3
+  G4
+  G5
+  G6
+  G7
+  G8
+  G9
+  G10
+  G11
+  G12
+}
+
+model User {
+  id           String          @id @default(cuid())
+  role         Role
+  uniqueId     String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+
+  faculty FacultyProfile?
+  student StudentProfile?
+}
+
+model FacultyProfile {
+  id                    String           @id @default(cuid())
+  userId                String           @unique
+  user                  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  employeeNo            String           @unique
+  lastName              String
+  firstName             String
+  middleInitial         String?
+  email                 String           @unique
+  phone                 String
+  address               String
+  educationalAttainment String
+  profilePicPath        String?
+  bankAccountNo         String
+  bankName              String
+  accountName           String
+
+  subjects  FacultySubject[]
+  documents FacultyDocument[]
+}
+
+model StudentProfile {
+  id             String           @id @default(cuid())
+  userId         String           @unique
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studentNo      String           @unique
+  lastName       String
+  firstName      String
+  middleInitial  String?
+  gradeLevel     GradeLevel
+  profilePicPath String?
+
+  subjects StudentSubject[]
+}
+
+model FacultySubject {
+  id              String         @id @default(cuid())
+  facultyId       String
+  faculty         FacultyProfile @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+  subject         String
+  day             String
+  startTime       String
+  endTime         String
+  codeDescription String
+  ratePerHour     Float
+}
+
+model FacultyDocument {
+  id           String         @id @default(cuid())
+  facultyId    String
+  faculty      FacultyProfile @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+  originalName String
+  filePath     String
+  mimeType     String
+  createdAt    DateTime       @default(now())
+}
+
+model StudentSubject {
+  id          String         @id @default(cuid())
+  studentId   String
+  student     StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectCode String
+  description String
+  startTime   String
+  endTime     String
 }
